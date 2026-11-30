@@ -23,3 +23,5 @@ jobs:
     # tests/symqemu needs a user-mode build, which this fork no longer has.
     - run: docker run -t symqemu make -C build check-unit check-qapi-schema check-block check-decodetree check-softfloat
     - run: docker run -t symqemu sh -c "build/qemu-system-arm -M help | grep -w concolic-execution"
+    # The hook libraries, including the one that runs Python hooks.
+    - run: docker run -t symqemu test -f build/hooks/firmware-hooks.so -a -f build/hooks/firmware-hooks-python.so
